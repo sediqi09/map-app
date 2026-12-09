@@ -1,15 +1,18 @@
+// displays a marker's photos in a two-column FlatList with a header and footer
+// using Image for previews and confimation dialogs for removal.
+
 import { Alert, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { MarkerImage } from '../types';
 
 interface ImageListProps {
   images: MarkerImage[];
-  onRemove: (id: string) => void;
+  onRemove: (id: number) => void;
   header: React.ReactElement;
   footer: React.ReactElement;
 }
 
 export default function ImageList({ images, onRemove, header, footer }: ImageListProps) {
-  const confirmRemove = (id: string) => {
+  const confirmRemove = (id: number) => {
     Alert.alert('Remove image?', 'This image will be removed from the marker.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Remove', style: 'destructive', onPress: () => onRemove(id) },
@@ -19,7 +22,7 @@ export default function ImageList({ images, onRemove, header, footer }: ImageLis
   return (
     <FlatList
       data={images}
-      keyExtractor={(item) => item.id}
+      keyExtractor={(item) => item.id.toString()}
       numColumns={2}
       style={styles.container}
       contentContainerStyle={styles.content}

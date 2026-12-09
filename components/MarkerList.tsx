@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { MarkerData } from '../types';
 
 export default function MarkerList({ markers }: { markers: MarkerData[] }) {
@@ -13,15 +13,21 @@ export default function MarkerList({ markers }: { markers: MarkerData[] }) {
       <FlatList
         horizontal
         data={markers}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => (
           <Pressable
             style={styles.card}
-            onPress={() => router.push(`/marker/${item.id}`)}
+            onPress={() => {
+              try {
+                router.push(`/marker/${item.id}`);
+              } catch {
+                Alert.alert('Navigation error', 'Could not open the marker details.');
+              }
+            }}
           >
             <Text numberOfLines={1} style={styles.title}>{item.title}</Text>
-            <Text style={styles.count}>{item.images.length} image(s)</Text>
+            <Text style={styles.count}>{item.imageCount} image(s)</Text>
           </Pressable>
         )}
       />

@@ -1,18 +1,19 @@
 export interface MarkerImage {
-  id: string;
+  id: number;
+  markerId: number;
   uri: string;
-  createdAt: number;
+  createdAt: string;
 }
 
 export interface MarkerData {
-  id: string;
+  id: number;
   coordinate: {
     latitude: number;
     longitude: number;
   };
   title: string;
-  createdAt: number;
-  images: MarkerImage[];
+  createdAt: string;
+  imageCount: number;
 }
 
 export interface MarkerParams extends Record<string, string | string[]> {

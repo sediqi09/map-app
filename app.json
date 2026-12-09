@@ -14,6 +14,22 @@
         {
           "photosPermission": "Allow Map App to access your photos to attach them to markers."
         }
+      ],
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Map App to show your current location and find nearby saved markers.",
+          "locationAlwaysAndWhenInUsePermission": "Allow Map App to notify you when you approach saved markers, even when the app is in the background.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
       ]
     ],
     "ios": {
